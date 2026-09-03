@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Landrun's CLI needs an explicit outer `--` before the sandboxed command.
+# Landrun's CLI needs exactly one `--` before the sandboxed command.  Current
+# Comparator versions already supply that delimiter; older ones may not.  This
+# wrapper accepts either form, strips an existing delimiter, and then inserts a
+# single canonical one when invoking Landrun.
 landrun_binary=${PALOMAR_LANDRUN_BIN:?PALOMAR_LANDRUN_BIN must name the pinned Landrun binary}
 landrun_options=()
 
@@ -23,6 +26,10 @@ while [ "$#" -gt 0 ]; do
       fi
       landrun_options+=("$1" "$2")
       shift 2
+      ;;
+    --)
+      shift
+      break
       ;;
     -*)
       echo "error: unrecognized Landrun option $1" >&2
