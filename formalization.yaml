@@ -146,8 +146,9 @@ automation:
       framework: "Lean command-line tools"
       tool_setup: >-
         The user ran `lake build` and `bash scripts/check.sh` locally against
-        Lean 4.33.1 and the pinned Mathlib commit. This was mechanical checking,
-        not a human mathematical review.
+        Lean 4.33.0 and the pinned canonical Mathlib commit. GitHub Actions
+        repeats the same repository check on each pushed snapshot. These are
+        mechanical checks, not a human mathematical review.
       cost:
         wall_time: "not tracked"
         spend_usd: 0

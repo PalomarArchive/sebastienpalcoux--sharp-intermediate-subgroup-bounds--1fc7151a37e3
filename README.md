@@ -20,8 +20,8 @@ statement surface prepared for submission to the Palomar Registry.
 
 ## Reproducible environment
 
-- Lean: `v4.33.1` (pinned by `lean-toolchain`)
-- Mathlib: commit `0df444a360eaa60ab8c11dca51a86af692955474`
+- Lean: `v4.33.0` (pinned by `lean-toolchain`)
+- Mathlib: commit `db584cd6d46c92f209a44c0f1c829460d327499d`
   (pinned by `lakefile.lean` and `lake-manifest.json`)
 
 On a standard Lean installation, run:

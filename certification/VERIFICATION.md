@@ -1,13 +1,13 @@
 # Verification record
 
-Lean verification date: 2026-09-01 (UTC)
+Lean verification date: 2026-09-03 (UTC)
 
 Manuscript/PDF revision check: 2026-09-03 (UTC)
 
 ## Pinned environment
 
-- Lean: `leanprover/lean4:v4.33.1`
-- Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`
+- Lean: `leanprover/lean4:v4.33.0`
+- Mathlib: `db584cd6d46c92f209a44c0f1c829460d327499d`
 - The exact dependency graph is recorded in `lake-manifest.json`.
 
 ## Lean verification
@@ -24,7 +24,7 @@ source tree:
 
 1. rejected every occurrence of `sorry`, `admit`, or a project-defined
    `axiom` in the Lean sources;
-2. completed `lake build` successfully (`3157` build jobs); and
+2. completed `lake build` successfully; and
 3. evaluated all declarations in `Axioms.lean` successfully.
 
 `Axioms.lean` contains 88 manuscript-facing `#print axioms` checks.  Every
@@ -64,10 +64,13 @@ GitHub workflow, and submission documentation.  It also extended
 `lakefile.lean` so that the Challenge and Solution are default build targets.
 
 The substantive proof sources under `SharpIntermediateSubgroupBounds/`, the
-root proof module, `Axioms.lean`, `CERTIFICATION.md`, the pinned toolchain and
-manifest, and both manuscript files are byte-for-byte unchanged from the
-previously Lean-built package.  The nine Challenge theorem signatures were
-compared mechanically with their proved source declarations after whitespace
+root proof module, and `Axioms.lean` are byte-for-byte unchanged from the
+previously Lean-built package.  After Palomar rejected the noncanonical
+Mathlib toolchain-only child commit, the environment was repinned to the
+canonical parent `db584cd6d46c92f209a44c0f1c829460d327499d` and Lean 4.33.0;
+corresponding environment references in the certification documents and
+manuscript were updated.  The nine Challenge theorem signatures were compared
+mechanically with their proved source declarations after whitespace
 normalization and matched exactly.  All nine proved declarations already occur
 in `Axioms.lean`.
 

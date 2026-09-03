@@ -8,9 +8,9 @@ kernel-axiom audit in `Axioms.lean`.
 
 ## Reproducibility and trust boundary
 
-- Lean is pinned to `v4.33.1` by `lean-toolchain`.
+- Lean is pinned to `v4.33.0` by `lean-toolchain`.
 - Mathlib is pinned to commit
-  `0df444a360eaa60ab8c11dca51a86af692955474` by both `lakefile.lean` and
+  `db584cd6d46c92f209a44c0f1c829460d327499d` by both `lakefile.lean` and
   `lake-manifest.json`.
 - `bash scripts/check.sh` rejects `sorry`, `admit`, and project-defined
   `axiom` declarations, builds the root target, and runs the axiom audit.

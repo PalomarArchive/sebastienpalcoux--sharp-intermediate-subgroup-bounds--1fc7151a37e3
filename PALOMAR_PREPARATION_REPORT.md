@@ -6,7 +6,7 @@ Date: 3 September 2026 (UTC)
 
 The original complete Lean-certification package has been converted to the
 ordinary root-level Palomar layout without changing the substantive Lean proof
-sources or the manuscript.
+sources. The manuscript was changed only in its machine-environment line.
 
 Added:
 
@@ -29,17 +29,23 @@ Modified only for packaging:
 - `certification/VERIFICATION.md` — records this packaging revision without
   claiming a new Lean or Palomar verification.
 
-## Preservation check
+## Preservation and compatibility check
 
-The following are byte-for-byte unchanged from the uploaded revised
-certification ZIP:
+The following substantive proof files are byte-for-byte unchanged from the
+uploaded revised certification ZIP:
 
 - all files under `SharpIntermediateSubgroupBounds/`;
 - `SharpIntermediateSubgroupBounds.lean`;
-- `Axioms.lean`;
-- `CERTIFICATION.md`;
-- `lean-toolchain` and `lake-manifest.json`;
-- the manuscript `.tex` and `.pdf`.
+- `Axioms.lean`.
+
+Palomar's first mechanical run rejected Mathlib commit
+`0df444a360eaa60ab8c11dca51a86af692955474` because it is not in the canonical
+`master` ancestry. That commit changed only Mathlib's `lean-toolchain` from
+Lean 4.33.0 to 4.33.1. The submission was therefore repinned to its canonical
+parent `db584cd6d46c92f209a44c0f1c829460d327499d` and Lean 4.33.0. The root
+manifest, environment documentation, and the corresponding line in the
+manuscript were updated consistently; no mathematical Lean declaration or
+proof was changed.
 
 ## Statement check
 
