@@ -1,0 +1,709 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\gen}[1]{\left\langle #1\right\rangle}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cyc}[1]{\operatorname{Cyc}(#1)}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{p}}
+
+\title[Sharp bounds for subgroup intervals]
+  {Sharp bounds for intervals in finite subgroup lattices}
+\author{S\'ebastien Palcoux}
+\address{S.~Palcoux, Beijing Institute of Mathematical Sciences and
+Applications, Huairou District, Beijing, China}
+\email{sebastienpalcoux@gmail.com}
+\urladdr{https://sites.google.com/view/sebastienpalcoux}
+\date{September 1, 2026}
+
+\subjclass[2020]{Primary 20D30; Secondary 20E15, 05A16}
+\keywords{finite group, subgroup lattice, intermediate subgroup, random generation,
+Gaussian binomial coefficient, theta function}
+
+\begin{document}
+
+\begin{abstract}
+Let $H\leq G$ be finite and put $n=[G:H]$.  If $p$ is the least prime
+divisor of $n$, we prove
+\[
+ |\{K:H\leq K\leq G\}|<c(p)n^{\frac14\log_p n},
+\]
+where
+\[
+ c(p)=\prod_{j\geq1}(1-p^{-j})^{-1}\sum_{z\in\Z}p^{-z^2}.
+\]
+The exponent and the constant are simultaneously optimal, already for
+elementary abelian $p$-groups of even rank.  In particular, for arbitrary
+$n>1$ we obtain the sharp universal estimate
+\[
+ |\{K:H\leq K\leq G\}|<7.371968802\,n^{\frac14\log_2 n}.
+\]
+This removes the polynomial factor from the best previously known relative
+bound and extends the sharp absolute subgroup-counting theorem to arbitrary
+subgroup intervals.  The proof is elementary.  Its main ingredient is a
+weighted packing inequality for relative generating tuples, obtained from an
+escape tree on the coset space $G/H$.  We also record the exact extremal answer
+when $n$ is a prime power.
+\end{abstract}
+
+\maketitle
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small
+\textbf{AI provenance and verification status.}
+This is a one-shot AI-generated manuscript, produced by GPT-5.6 Sol at Ultra
+effort in 45 minutes.  S\'ebastien Palcoux supplied the prompt but has neither
+modified nor mathematically reviewed the generated mathematical content.  The
+new mathematical results were subsequently formalized and machine-checked in
+Lean; see the final certification statement for scope and limitations.
+\end{minipage}
+\end{center}
+\vspace{2pt}
+\enlargethispage{7pt}
+
+\section{Introduction}
+
+For an inclusion $H\leq G$ of finite groups, write
+\[
+ \cI(H,G)=\{K:H\leq K\leq G\},
+ \qquad n=[G:H].
+\]
+We count the closed interval, so both $H$ and $G$ are included.  If only strict
+intermediate subgroups are desired, two is to be subtracted when $H<G$.
+
+The elementary generating-set argument gives
+\[
+ |\cI(H,G)|\leq n^{\log_2 n}.
+\]
+For $H=1$, the correct logarithmic-square exponent has long been known to be
+$1/4$.  Borovik, Pyber and Shalev~\cite{BPS} proved the asymptotic estimate
+\[
+ |\Sub(G)|\leq |G|^{(1/4+o(1))\log_2|G|}.
+\]
+Spiga~\cite{Spiga} obtained an explicit elementary bound with a polynomial
+loss.  Fusari and Spiga~\cite{FS} subsequently removed that loss and proved
+\begin{equation}\label{eq:FS}
+ |\Sub(G)|<c(2)|G|^{\frac14\log_2|G|},
+\end{equation}
+with the optimal constant $c(2)=7.371968801\ldots$.
+
+The relative problem was treated recently by Guerra, Mastrogiacomo and
+Spiga~\cite{GMS}.  They proved
+\begin{equation}\label{eq:GMS}
+ |\cI(H,G)|\leq 7.3722\,
+ n^{\frac14\log_2n+1.8919}
+\end{equation}
+and explicitly suggested that the additive constant $1.8919$ in the exponent
+should be removable.  Our first theorem confirms this in optimal form and
+retains the finer dependence on the least prime divisor of the index.
+
+For a prime $p$ and $r\geq0$, set
+\begin{equation}\label{eq:gamma}
+ \gamma_{p,0}=1,
+ \qquad
+ \gamma_{p,r}=\prod_{j=1}^{r}(1-p^{-j})\quad(r\geq1),
+\end{equation}
+and define
+\begin{equation}\label{eq:cp}
+ C_p=\prod_{j=1}^{\infty}(1-p^{-j})^{-1},
+ \qquad
+ \Theta_p=\sum_{z\in\Z}p^{-z^2},
+ \qquad
+ c(p)=C_p\Theta_p.
+\end{equation}
+
+\begin{theorem}[Sharp interval bound]\label{thm:main}
+Let $H\leq G$ be finite, let $n=[G:H]>1$, and let $p$ be the least prime
+divisor of $n$.  Put $L=\log_p n$.  Then
+\begin{equation}\label{eq:finite-main}
+ |\cI(H,G)|
+ \leq
+ U_p(n):=
+ \sum_{r=0}^{\lfloor L\rfloor}
+ \frac{p^{r(L-r)}}{\gamma_{p,r}}
+ <c(p)n^{\frac14\log_p n}.
+\end{equation}
+Both the exponent $1/4$ and the constant $c(p)$ are optimal among inclusions
+whose index has least prime divisor $p$.  More precisely, if
+\[
+ H_a=1,
+ \qquad
+ G_a=\Cyc{p}^{\,2a},
+\]
+then
+\begin{equation}\label{eq:sharp-intro}
+ \frac{|\cI(H_a,G_a)|}
+ {[G_a:H_a]^{\frac14\log_p[G_a:H_a]}}
+ \longrightarrow c(p),
+ \qquad
+ \frac{|\cI(H_a,G_a)|}{U_p([G_a:H_a])}\longrightarrow1.
+\end{equation}
+\end{theorem}
+
+Taking $p=2$ in the proof, whether or not $2$ divides $n$, gives the following
+universal form.
+
+\begin{corollary}\label{cor:universal}
+For every inclusion $H\leq G$ of finite groups with $n=[G:H]$,
+\[
+ |\cI(H,G)|<c(2)n^{\frac14\log_2n}
+ \quad\text{if }n>1,
+\]
+where
+\[
+ 7.371968801461<c(2)=
+ \left(\prod_{j\geq1}(1-2^{-j})^{-1}\right)
+ \left(\sum_{z\in\Z}2^{-z^2}\right)
+ <7.371968801462.
+\]
+No smaller universal constant is possible.
+\end{corollary}
+
+The main structural statement is stronger than the cardinality estimate.
+For every integer $r\geq0$, let
+\begin{equation}\label{eq:bands}
+ \cB_r^{(p)}(H,G)=
+ \{K\in\cI(H,G):p^r\leq[K:H]<p^{r+1}\}.
+\end{equation}
+
+\begin{theorem}[Bandwise moment inequality]\label{thm:moment}
+Under the hypotheses of Theorem~\ref{thm:main}, one has
+\begin{equation}\label{eq:moment}
+ \gamma_{p,r}
+ \sum_{K\in\cB_r^{(p)}(H,G)}[K:H]^r
+ \leq n^r
+\end{equation}
+for every $r\geq0$.
+\end{theorem}
+
+The proof uses only Lagrange's theorem and a counting lemma for rooted trees.
+Regard the interval as a closure system on the coset set $G/H$: a tuple of
+cosets closes to the subgroup it generates together with $H$.  Every strict
+closure enlargement has multiplicative growth at least $p$.  For each target
+subgroup $K$ in the $r$th band, an escape tree produces at least
+$\gamma_{p,r}[K:H]^r$ tuples closing to $K$.  The sets of tuples belonging to
+distinct targets are disjoint inside $(G/H)^r$, which gives
+\eqref{eq:moment}.  Elementary abelian $p$-groups are extremal because every
+strict step can have the smallest possible growth.
+
+This perspective is related to Pak's stochastic comparison principle
+\cite[Theorem~1.1.7]{Pak}: among groups subject to a power-of-two order bound,
+an elementary abelian $2$-group is the hardest to generate randomly.  The
+relative escape estimate needed here differs in two respects: $H$ need not be
+normal, and the number of coordinates is the floor, rather than the ceiling,
+of the relevant logarithm.  The latter distinction is what makes the sharp
+subgroup packing possible.
+
+For completeness, we also give the exact pointwise answer at prime-power
+index.  Write
+\[
+ F(n)=\sup\{|\cI(H,G)|:H\leq G\text{ finite and }[G:H]=n\}.
+\]
+
+\begin{theorem}[Prime-power index]\label{thm:prime-power}
+For every prime $p$ and every $a\geq0$,
+\begin{equation}\label{eq:prime-power}
+ F(p^a)=\sum_{k=0}^{a}\qbinom{a}{k},
+\end{equation}
+where $\qbinom{a}{k}$ is the Gaussian binomial coefficient.  Equality is
+attained by $1\leq\Cyc{p}^{\,a}$, or more generally by any normal inclusion with
+quotient $\Cyc{p}^{\,a}$.
+\end{theorem}
+
+The layer estimate underlying Theorem~\ref{thm:prime-power} appears in
+\cite{GMS}.  We include a self-contained proof in Section~\ref{sec:prime-power}.
+The exact determination of $F(n)$ for general composite $n$ remains a subtler
+problem.
+
+\section{Relative generation by escaping cosets}
+
+We begin with two elementary observations.  Throughout this section, $H\leq
+K\leq G$ are finite and cosets are written as $xH$.  We use $K/H$ only as a
+set; no normality assumption is made.
+
+\begin{lemma}[Index growth]\label{lem:index-growth}
+Let $n=[G:H]>1$ and let $p$ be its least prime divisor.  If
+$H\leq A<B\leq G$, then $[B:A]\geq p$.
+\end{lemma}
+
+\begin{proof}
+The factorization
+\[
+ n=[G:B][B:A][A:H]
+\]
+shows that $[B:A]$ divides $n$.  Since it is larger than one, it is at least
+the least prime divisor of $n$.
+\end{proof}
+
+\begin{lemma}[Leaf-product bound]\label{lem:tree}
+Let $\mathcal T$ be a finite rooted tree all of whose leaves have depth $r$.
+For a vertex $v$ of depth less than $r$, let $b(v)$ be its number of children.
+Then
+\[
+ |\operatorname{Leaf}(\mathcal T)|
+ \geq
+ \min_{P}\prod_{v\in P}b(v),
+\]
+where $P$ ranges over root-to-leaf paths and the product ranges over the
+nonleaf vertices of $P$.
+\end{lemma}
+
+\begin{proof}
+We argue by induction on $r$.  The assertion is clear for $r=0$.  Suppose the
+root has $b$ children and the corresponding subtrees have leaf counts
+$N_1,\ldots,N_b$.  By induction, $N_i\geq q_i$, where $q_i$ is the minimum
+degree product along a path within the $i$th subtree.  Hence
+\[
+ |\operatorname{Leaf}(\mathcal T)|
+ =\sum_{i=1}^{b}N_i
+ \geq\sum_{i=1}^{b}q_i
+ \geq b\min_iq_i,
+\]
+which is precisely the required root-to-leaf minimum.
+\end{proof}
+
+For an $r$-tuple $\mathbf x=(x_1H,\ldots,x_rH)$ of cosets in $K/H$, put
+\[
+ \gen{H,\mathbf x}=\gen{H,x_1,\ldots,x_r}.
+\]
+This does not depend on the chosen representatives: replacing $x_i$ by
+$x_ih_i$, with $h_i\in H$, leaves the generated subgroup unchanged.
+
+\begin{proposition}[Relative escape lemma]\label{prop:escape}
+Let $n=[G:H]>1$, let $p$ be its least prime divisor, and suppose
+\[
+ p^r\leq m:=[K:H]<p^{r+1}.
+\]
+Then the number of tuples $\mathbf x\in(K/H)^r$ satisfying
+$\gen{H,\mathbf x}=K$ is at least
+\begin{equation}\label{eq:escape-lower}
+ \gamma_{p,r}m^r.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We construct a rooted tree of depth $r$.  The vertices at depth $i$ are
+certain prefixes $(x_1H,\ldots,x_iH)$, with associated subgroup
+\[
+ K_i=\gen{H,x_1,\ldots,x_i};
+ \qquad K_0=H.
+\]
+If $K_i<K$, attach one child for each coset $xH\in K/H$ not contained in
+$K_i$, and associate to that child the subgroup $\gen{K_i,x}$.  If $K_i=K$,
+attach one child for every coset in $K/H$, keeping the associated subgroup
+equal to $K$.
+
+The construction is independent of representatives.  Indeed, since
+$H\leq K_i$, the coset $xH$ is either contained in $K_i$ or disjoint from it,
+and $\gen{K_i,xh}=\gen{K_i,x}$ for every $h\in H$.  At a proper node with
+associated subgroup $M<K$, exactly $[M:H]$ of the $m$ cosets lie in $M$.
+Thus its branching degree is
+\begin{equation}\label{eq:branching}
+ m-[M:H]
+ =m\left(1-\frac1{[K:M]}\right).
+\end{equation}
+A node associated with $K$ has branching degree $m$.
+
+Every leaf generates $K$.  Otherwise all $r$ moves along its path would be
+strict.  Lemma~\ref{lem:index-growth} would then give
+\[
+ [K_r:H]\geq p^r.
+\]
+On the other hand, $K_r<K$ would imply
+\[
+ [K_r:H]\leq m/p<p^r,
+\]
+a contradiction.
+
+Consider a path that first reaches $K$ after $d\leq r$ strict moves.  For
+$0\leq i\leq d$, put $t_i=[K:K_i]$, so that $t_d=1$.  By
+Lemma~\ref{lem:index-growth},
+\[
+ t_i=[K_{i+1}:K_i]t_{i+1}\geq pt_{i+1}.
+\]
+Consequently $t_{d-j}\geq p^j$ for $1\leq j\leq d$.  Dividing the product of
+the branching degrees on the path by $m^r$ and using
+\eqref{eq:branching}, we obtain
+\[
+ \prod_{i=0}^{d-1}(1-t_i^{-1})
+ \geq\prod_{j=1}^{d}(1-p^{-j})
+ =\gamma_{p,d}
+ \geq\gamma_{p,r}.
+\]
+The remaining $r-d$ levels contribute the normalized factor one.  Every
+root-to-leaf degree product is therefore at least $\gamma_{p,r}m^r$.
+Lemma~\ref{lem:tree} gives at least that many leaves, and each leaf is a
+distinct generating tuple.
+\end{proof}
+
+\begin{remark}\label{rem:equality-escape}
+The constant in Proposition~\ref{prop:escape} is best possible.  For
+$H=1$ and $K=\Cyc{p}^{\,r}$, the escaping tuples are precisely the ordered bases of
+$\F_p^r$, and their number is
+\[
+ (p^r-1)(p^r-p)\cdots(p^r-p^{r-1})
+ =\gamma_{p,r}|K|^r.
+\]
+\end{remark}
+
+\section{Packing the relative generating tuples}
+
+We now prove the bandwise estimate and derive the closed formulas in
+Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:moment}]
+Fix $r$ and, for every $K\in\cB_r^{(p)}(H,G)$, let $E_r(K)$ be the set of all
+$r$-tuples of cosets in $(K/H)^r$ which generate $K$ together with $H$.
+Proposition~\ref{prop:escape} gives
+\begin{equation}\label{eq:E-size}
+ |E_r(K)|\geq\gamma_{p,r}[K:H]^r.
+\end{equation}
+Each $E_r(K)$ is a subset of $(G/H)^r$.  Moreover, these subsets are pairwise
+disjoint: a tuple $(x_1H,\ldots,x_rH)$ determines the subgroup
+$\gen{H,x_1,\ldots,x_r}$ uniquely.  Since $|(G/H)^r|=n^r$, summing
+\eqref{eq:E-size} gives
+\[
+ \gamma_{p,r}\sum_{K\in\cB_r^{(p)}(H,G)}[K:H]^r
+ \leq\sum_{K\in\cB_r^{(p)}(H,G)}|E_r(K)|
+ \leq n^r.
+\]
+\end{proof}
+
+The moment inequality immediately yields both bandwise and individual-layer
+estimates.
+
+\begin{corollary}\label{cor:band}
+For every $r\geq0$,
+\begin{equation}\label{eq:band-card}
+ |\cB_r^{(p)}(H,G)|
+ \leq\gamma_{p,r}^{-1}p^{r(\log_pn-r)}.
+\end{equation}
+More precisely, if $m$ satisfies $p^r\leq m<p^{r+1}$, then
+\begin{equation}\label{eq:layer-card}
+ |\{K\in\cI(H,G):[K:H]=m\}|
+ \leq\gamma_{p,r}^{-1}(n/m)^r.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Every summand in \eqref{eq:moment} is at least $p^{r^2}$, which gives
+\eqref{eq:band-card}.  Keeping only the terms with $[K:H]=m$ gives
+\eqref{eq:layer-card}.
+\end{proof}
+
+The bands with $0\leq r\leq\lfloor\log_p n\rfloor$ partition
+$\cI(H,G)$.  Notice that the zeroth band is $\{H\}$.  Summing
+\eqref{eq:band-card} proves the first inequality of
+\eqref{eq:finite-main}.  It remains to evaluate the resulting discrete
+Gaussian sum.
+
+\begin{lemma}[Shifted theta maximum]\label{lem:theta}
+For every real $x$ and every $p>1$,
+\begin{equation}\label{eq:theta-shift}
+ \sum_{r\in\Z}p^{-(r-x)^2}
+ \leq\sum_{z\in\Z}p^{-z^2}.
+\end{equation}
+Equality holds if and only if $x\in\Z$.
+\end{lemma}
+
+\begin{proof}
+Poisson summation applied to the Gaussian gives
+\[
+ \sum_{r\in\Z}e^{-(\log p)(r-x)^2}
+ =\sqrt{\frac{\pi}{\log p}}
+ \sum_{\ell\in\Z}
+ e^{-\pi^2\ell^2/\log p}e^{2\pi i\ell x}.
+\]
+Taking real parts, every nonconstant Fourier coefficient is strictly positive.
+The right-hand side is therefore maximized exactly when
+$\cos(2\pi\ell x)=1$ for every $\ell$, equivalently when $x\in\Z$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Since $\gamma_{p,r}^{-1}<C_p$ for every finite $r$, completing the square gives
+\begin{align*}
+ U_p(n)
+ &<C_p\sum_{r=0}^{\lfloor L\rfloor}p^{r(L-r)}\\
+ &\leq C_p p^{L^2/4}
+ \sum_{r\in\Z}p^{-(r-L/2)^2}\\
+ &\leq C_p\Theta_p p^{L^2/4}
+ =c(p)n^{\frac14\log_pn},
+\end{align*}
+where the last inequality is Lemma~\ref{lem:theta}.  The asserted sharpness
+will be proved in Section~\ref{sec:sharpness}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:universal}]
+The preceding argument only requires a lower bound for the index of every
+strict step.  Such an index is always at least two, so the proof applies with
+$p=2$ for every $n>1$.  Optimality follows from the elementary abelian
+$2$-groups considered in Section~\ref{sec:sharpness}.
+\end{proof}
+
+\section{Sharpness and Gaussian binomial asymptotics}\label{sec:sharpness}
+
+Recall that the number of $k$-dimensional subspaces of $\F_p^d$ is
+\[
+ \qbinom{d}{k}
+ =\prod_{i=0}^{k-1}\frac{p^{d-i}-1}{p^{k-i}-1}.
+\]
+We require the full constant in the asymptotic number of all subspaces of an
+even-dimensional vector space.
+
+\begin{proposition}\label{prop:gaussian-asymptotic}
+For every prime $p$,
+\begin{equation}\label{eq:gaussian-asymptotic}
+ p^{-a^2}\sum_{k=0}^{2a}\qbinom{2a}{k}
+ \longrightarrow c(p)
+ \qquad(a\longrightarrow\infty).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $k=a+j$.  The Gaussian product formula gives
+\begin{equation}\label{eq:central-gaussian}
+ \qbinom{2a}{a+j}
+ =p^{a^2-j^2}
+ \frac{\displaystyle\prod_{u=a-j+1}^{2a}(1-p^{-u})}
+ {\displaystyle\prod_{u=1}^{a+j}(1-p^{-u})}.
+\end{equation}
+For fixed $j\in\Z$, the numerator tends to one and the denominator tends to
+$C_p^{-1}$.  Hence
+\begin{equation}\label{eq:pointwise-gaussian}
+ p^{-a^2}\qbinom{2a}{a+j}\longrightarrow C_pp^{-j^2}.
+\end{equation}
+Define the left-hand side to be zero when $|j|>a$.  The numerator in
+\eqref{eq:central-gaussian} is at most one, while its denominator is at least
+$C_p^{-1}$.  Thus the terms are bounded by the summable majorant
+$C_pp^{-j^2}$.  Dominated convergence on $\Z$ gives
+\[
+ \lim_{a\to\infty}
+ p^{-a^2}\sum_{k=0}^{2a}\qbinom{2a}{k}
+ =C_p\sum_{j\in\Z}p^{-j^2}=c(p).
+\]
+\end{proof}
+
+\begin{proof}[Proof of the sharpness assertions in Theorem~\ref{thm:main}]
+For $H_a=1$ and $G_a=\Cyc{p}^{\,2a}$, the interval
+$\cI(H_a,G_a)$ is the subspace lattice of $\F_p^{2a}$.  Therefore
+\[
+ |\cI(H_a,G_a)|=\sum_{k=0}^{2a}\qbinom{2a}{k}.
+\]
+Here $n_a=[G_a:H_a]=p^{2a}$ and
+\[
+ n_a^{\frac14\log_pn_a}=p^{a^2}.
+\]
+The first limit in \eqref{eq:sharp-intro} follows from
+Proposition~\ref{prop:gaussian-asymptotic}.  In particular, neither the
+coefficient $1/4$ nor the multiplicative constant $c(p)$ can be decreased.
+
+For the second limit, write $r=a+j$ in the definition of $U_p(p^{2a})$.
+Then
+\[
+ p^{-a^2}U_p(p^{2a})
+ =\sum_{j=-a}^{a}\gamma_{p,a+j}^{-1}p^{-j^2}.
+\]
+For fixed $j$, the summand tends to $C_pp^{-j^2}$, and it is bounded by that
+same summable sequence.  Dominated convergence again gives the limit $c(p)$.
+The numerator and denominator of the second quotient in
+\eqref{eq:sharp-intro} therefore have the same asymptotic equivalent.
+\end{proof}
+
+\begin{remark}
+Odd-dimensional elementary abelian groups produce the half-shifted theta sum
+$\sum_{j\in\Z}p^{-(j+1/2)^2}$, which is strictly smaller than $\Theta_p$ by
+Lemma~\ref{lem:theta}.  Thus even rank is the extremal parity for the universal
+constant.
+\end{remark}
+
+\section{The exact prime-power case}\label{sec:prime-power}
+
+We finish by proving Theorem~\ref{thm:prime-power}.  The main ingredient is the
+following Gaussian layer bound.
+
+\begin{proposition}\label{prop:p-group-layer}
+Let $T\leq P$ be finite $p$-groups with $[P:T]=p^a$.  For $0\leq k\leq a$,
+\[
+ |\{Q:T\leq Q\leq P,\ [P:Q]=p^k\}|
+ \leq \qbinom{a}{k}.
+\]
+\end{proposition}
+
+\begin{proof}
+We induct on $a$.  The boundary cases are immediate.  Choose a maximal
+subgroup $M$ of $P$ containing $T$.  Then $[P:M]=p$ and $[M:T]=p^{a-1}$.
+
+First consider $Q\leq M$.  Since $[M:Q]=p^{k-1}$, induction gives at most
+$\qbinom{a-1}{k-1}$ possibilities.
+
+Now suppose $Q\nleq M$.  Fix $x\in P\setminus M$.  Since $M\triangleleft P$
+and $P/M$ has order $p$, every such $Q$ is generated by $V=Q\cap M$ and an
+element of the form $mx$, with $m\in M$: an element of $Q\setminus M$ has
+the form $m_0x^e$ with $1\leq e<p$, and raising it to a power inverse to $e$
+modulo $p$ gives an element in the coset $Mx$.  Moreover,
+\[
+ [M:V]=[P:Q]=p^k.
+\]
+By induction there are at most $\qbinom{a-1}{k}$ choices for $V$.  Once $V$
+is fixed, the coset $Vm$ determines $\gen{V,mx}$, so there are at most $p^k$
+choices for $Q$.  The total is at most
+\[
+ \qbinom{a-1}{k-1}+p^k\qbinom{a-1}{k}
+ =\qbinom{a}{k},
+\]
+by the Gaussian recurrence.
+\end{proof}
+
+\begin{proposition}\label{prop:arbitrary-prime-layer}
+Let $p$ be prime, and let $H\leq G$ be finite with $[G:H]=p^a$.  Then
+\begin{equation}\label{eq:arbitrary-prime-layer}
+ |\{K:H\leq K\leq G,\ [G:K]=p^k\}|
+ \leq \qbinom{a}{k}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a Sylow $p$-subgroup $S$ of $H$ and a Sylow $p$-subgroup $P$ of $G$
+containing $S$.  Comparing $p$-parts gives $[P:S]=p^a$, and hence
+\[
+ |PH|=\frac{|P||H|}{|S|}=p^a|H|=|G|.
+\]
+Thus $G=PH$.  It follows that $H$ acts transitively by conjugation on the
+Sylow $p$-subgroups of $G$: if $P'=P^g$ and $g=ph$ with $p\in P$, $h\in H$,
+then $P'=P^h$.
+
+Fix $K\in\cI(H,G)$ with $[G:K]=p^k$.  Extend $S$ to a Sylow $p$-subgroup $Q$
+of $K$, and extend $Q$ to a Sylow $p$-subgroup $P'$ of $G$.  Conjugating by an
+element of $H$ permits us to assume $P'=P$; this conjugation fixes $K$
+setwise because $H\leq K$.  Before conjugation one has
+$P'\cap H=S$, since $P'$ contains the Sylow subgroup $S$ of $H$; after
+conjugation this gives $S^h=P\cap H=S$.  Thus, renaming $Q^h$ as $Q$, we have
+$S\leq Q\leq P$.
+Furthermore,
+\[
+ K=\gen{H,Q}.
+\]
+Indeed, the index of $\gen{H,Q}$ in $K$ divides the $p$-power $[K:H]$, while,
+because it contains a Sylow $p$-subgroup of $K$, it is prime to $p$.
+Finally, comparison of $p$-parts gives $[P:Q]=[G:K]=p^k$.
+
+Choose one such $Q$ for every $K$.  If two chosen subgroups $Q$ coincide, the
+identity $K=\gen{H,Q}$ shows that the corresponding $K$ coincide.  We have
+therefore injected the layer in \eqref{eq:arbitrary-prime-layer} into
+\[
+ \{Q:S\leq Q\leq P,\ [P:Q]=p^k\}.
+\]
+Proposition~\ref{prop:p-group-layer} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prime-power}]
+Summing Proposition~\ref{prop:arbitrary-prime-layer} over $0\leq k\leq a$
+gives
+\[
+ |\cI(H,G)|\leq\sum_{k=0}^{a}\qbinom{a}{k}.
+\]
+For $H=1$ and $G=\Cyc{p}^{\,a}$, the intermediate subgroups are precisely the
+subspaces of $\F_p^a$, and equality holds in every layer.
+More generally, if $H\triangleleft G$ and $G/H\cong\Cyc{p}^{\,a}$, the
+subgroup correspondence theorem identifies $\cI(H,G)$ with that same
+subspace lattice, so the total equality holds there as well.
+\end{proof}
+
+\section{Concluding remarks}
+
+The proof of Theorem~\ref{thm:main} is insensitive to the internal structure
+of the groups.  What matters is the coset closure operator and the fact that
+every strict closed-set enlargement multiplies size by at least the least
+prime divisor of the ambient index.  This identifies elementary abelian
+geometry as the slowest possible closure growth and explains, without Sylow
+case analysis or the classification of finite simple groups, why Gaussian
+subspace lattices govern the extremal constant.
+
+The finite sum $U_p(n)$ contains more information than its theta-function
+simplification.  The moment inequality \eqref{eq:moment} is stronger still: it
+couples all subgroup indices in a $p$-adic band.  Divisibility restrictions on
+$[K:H]$ may be inserted into that inequality to obtain sharper bounds for a
+fixed $n$.  Determining the exact extremal function $F(n)$ outside the
+prime-power case remains open.
+
+In the transitive permutation representation of $G$ on $G/H$, intermediate
+subgroups correspond to systems of imprimitivity.  Corollary~\ref{cor:universal}
+therefore gives the same universal estimate for the number of block
+systems of a finite transitive permutation group.
+
+\section*{Machine-checked certification}
+
+Lean has checked the formal statements and formal proofs associated with every
+new theorem, lemma, proposition, corollary, asymptotic, optimality assertion,
+and concluding block-system consequence in this manuscript.  The project is
+pinned to Lean~4.33.1 and Mathlib commit
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}; it contains no
+\texttt{sorry}, \texttt{admit}, or project-defined axioms.  The accompanying
+manifest records the claimed correspondence between manuscript labels and
+Lean declarations.  Lean does not itself certify the prose or the fidelity of
+that informal-to-formal correspondence, which has not yet been independently
+audited by a human.  Cited background results, bibliographic and historical
+assertions, priority and novelty claims, and statements about the status of
+open problems are also outside the scope of the certificate.
+
+\begin{thebibliography}{99}
+
+\bibitem{BPS}
+A.~V. Borovik, L.~Pyber and A.~Shalev,
+\emph{Maximal subgroups in finite and profinite groups},
+Trans. Amer. Math. Soc. \textbf{348} (1996), no.~9, 3745--3761.
+\href{https://doi.org/10.1090/S0002-9947-96-01665-0}
+{doi:10.1090/S0002-9947-96-01665-0}.
+
+\bibitem{FS}
+M.~Fusari and P.~Spiga,
+\emph{On the maximum number of subgroups of a finite group},
+J. Algebra \textbf{635} (2023), 486--526.
+\href{https://doi.org/10.1016/j.jalgebra.2023.07.047}
+{doi:10.1016/j.jalgebra.2023.07.047}.
+
+\bibitem{GMS}
+L.~Guerra, F.~Mastrogiacomo and P.~Spiga,
+\emph{Counting subgroups of a finite group containing a prescribed subgroup},
+J. Pure Appl. Algebra \textbf{229} (2025), no.~9, Article 108038.
+\href{https://doi.org/10.1016/j.jpaa.2025.108038}
+{doi:10.1016/j.jpaa.2025.108038}.
+
+\bibitem{Pak}
+I.~Pak,
+\emph{What do we know about the product replacement algorithm?},
+in: Groups and Computation III (Columbus, OH, 1999),
+Ohio State Univ. Math. Res. Inst. Publ., vol.~8,
+de Gruyter, Berlin, 2001, pp.~301--347.
+\href{https://doi.org/10.1515/9783110872743.301}
+{doi:10.1515/9783110872743.301}.
+
+\bibitem{Spiga}
+P.~Spiga,
+\emph{An explicit upper bound on the number of subgroups of a finite group},
+J. Pure Appl. Algebra \textbf{227} (2023), no.~4, Article 107312.
+\href{https://doi.org/10.1016/j.jpaa.2022.107312}
+{doi:10.1016/j.jpaa.2022.107312}.
+
+\end{thebibliography}
+
+\end{document}

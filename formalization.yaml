@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp bounds for intervals in finite subgroup lattices"
+  description: >-
+    Let H be a subgroup of a finite group G, let n = [G:H] > 1, and let p be
+    the least prime divisor of n. This Lean development proves an exact finite
+    rational upper envelope for the number of subgroups K with H ≤ K ≤ G and
+    the strict bound c(p) n^((log_p n)/4), where c(p) is an Euler-product times
+    a Gaussian theta series. It formalizes the bandwise moment inequality that
+    drives the proof, a universal base-two bound with an exact decimal
+    coefficient, the exact optimal answer for prime-power indices, and
+    elementary-abelian asymptotics showing that both the constant and the
+    exponent 1/4 are optimal.
+  authors:
+    - "Sébastien Palcoux"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sébastien Palcoux"
+
+classification:
+  arxiv: ["math.GR", "math.CO"]
+  msc2020: ["20D30", "20E15", "05A16"]
+
+sources:
+  - title: "Sharp bounds for intervals in finite subgroup lattices"
+    authors:
+      - "Sébastien Palcoux"
+    type: "paper"
+    location: "manuscript/sharp_intermediate_subgroup_bounds_certified.pdf in this repository"
+    relationship: "formalizes"
+    note: >-
+      This accompanying manuscript is a one-shot AI-generated draft produced
+      by GPT-5.6 Sol at Ultra effort in approximately 45 minutes from a prompt
+      supplied by Sébastien Palcoux. Palcoux reports that he did not modify or
+      mathematically review the generated mathematical content before this
+      repository version. The Lean development formalizes the new mathematical
+      claims identified in CERTIFICATION.md; the informal-to-formal alignment
+      has not yet been independently audited by a human mathematician.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+  - title: "A good upper-bound for the cardinal of an interval of finite groups"
+    authors:
+      - "Sébastien Palcoux"
+    id: "https://mathoverflow.net/questions/240351/a-good-upper-bound-for-the-cardinal-of-an-interval-of-finite-groups"
+    type: "web discussion"
+    relationship: "background"
+    note: "The 2016 MathOverflow question motivating the relative subgroup-interval problem."
+    author_endorsement: "participated"
+
+  - title: "Maximal subgroups in finite and profinite groups"
+    authors:
+      - "A. V. Borovik"
+      - "L. Pyber"
+      - "A. Shalev"
+    id: "doi:10.1090/S0002-9947-96-01665-0"
+    type: "paper"
+    relationship: "background"
+
+  - title: "On the maximum number of subgroups of a finite group"
+    authors:
+      - "M. Fusari"
+      - "P. Spiga"
+    id: "doi:10.1016/j.jalgebra.2023.07.047"
+    type: "paper"
+    relationship: "background"
+
+  - title: "Counting subgroups of a finite group containing a prescribed subgroup"
+    authors:
+      - "L. Guerra"
+      - "F. Mastrogiacomo"
+      - "P. Spiga"
+    id: "doi:10.1016/j.jpaa.2025.108038"
+    type: "paper"
+    relationship: "background"
+
+  - title: "What do we know about the product replacement algorithm?"
+    authors:
+      - "I. Pak"
+    id: "doi:10.1515/9783110872743.301"
+    type: "paper"
+    relationship: "background"
+
+  - title: "An explicit upper bound on the number of subgroups of a finite group"
+    authors:
+      - "P. Spiga"
+    id: "doi:10.1016/j.jpaa.2022.107312"
+    type: "paper"
+    relationship: "background"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The substantive proof development contains formal statements and proofs
+    corresponding, according to CERTIFICATION.md, to every new theorem,
+    lemma, proposition, corollary, asymptotic, optimality assertion, and the
+    concluding block-system consequence in the accompanying manuscript. The
+    Palomar Comparator surface deliberately selects nine headline declarations:
+    the bandwise moment estimate; the exact finite and strict sharp bounds; the
+    universal decimal bound; the decimal enclosure of c(2); the exact
+    prime-power theorem; the two principal elementary-abelian limits; and the
+    optimality statements for the constant and exponent. The project does not
+    formalize or certify bibliographic, historical, priority, novelty, or
+    open-problem-status assertions, nor does Lean itself certify the prose or
+    the claimed informal-to-formal correspondence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["GPT-5.6 Sol"]
+      framework: "ChatGPT"
+      tool_setup: "One-shot manuscript generation at Ultra effort."
+      cost:
+        wall_time: "approximately 45 minutes"
+        spend_usd: "subscription-based usage; not separately tracked"
+        hardware: "OpenAI-hosted model"
+      prompting_notes: >-
+        Sébastien Palcoux supplied the mathematical task as a prompt. The
+        generated manuscript was retained without human modification or
+        mathematical review in the repository version described here.
+
+    - method: "agent"
+      models: []
+      framework: "ChatGPT"
+      tool_setup: >-
+        AI-assisted production and organization of the Lean formalization.
+        The exact model and session-level generation history for every Lean
+        file were not independently recorded in the original project files.
+      cost:
+        wall_time: "not reconstructed"
+        spend_usd: "subscription-based usage; not separately tracked"
+        hardware: "OpenAI-hosted model"
+      prompting_notes: >-
+        The repository preserves the resulting sources, pinned dependencies,
+        theorem crosswalk, and axiom audit, but not a complete prompt log for
+        the Lean-generation phase.
+
+    - method: "manual"
+      models: []
+      framework: "Lean command-line tools"
+      tool_setup: >-
+        The user ran `lake build` and `bash scripts/check.sh` locally against
+        Lean 4.33.1 and the pinned Mathlib commit. This was mechanical checking,
+        not a human mathematical review.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: 0
+        hardware: "user's local Ubuntu computer"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based usage; not separately tracked"
+  notes: >-
+    Human responsibility and repository maintenance are assigned to Sébastien
+    Palcoux. The manuscript and Lean project disclose substantial AI
+    involvement. No claim is made that the manuscript, the mathematical ideas,
+    or the informal-to-formal alignment have already received human expert
+    review.
+
+fidelity:
+  divergences: >-
+    The manuscript's extremal notation F(p^a) is a supremum over finite groups
+    of arbitrary underlying types. The formalization replaces that
+    universe-sized set by the logically equivalent and stronger-to-use pair of
+    statements that the Gaussian total bounds every finite inclusion of index
+    p^a and that one explicit elementary-abelian inclusion attains it. This is
+    documented in CERTIFICATION.md. No other theorem-statement divergence is
+    known from the project's own crosswalk, but that crosswalk has not yet been
+    independently audited by a human. The Palomar surface selects nine
+    headline results rather than every supporting declaration in the full
+    proof development.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No human mathematician has yet reviewed the generated manuscript or
+    independently audited its correspondence with the Lean declarations. The
+    user successfully ran the pinned Lean build and the repository's automated
+    no-proof-hole and axiom checks. That mechanical success is not human peer
+    review and does not establish novelty or bibliographic accuracy.
+
+alignment:
+  namespace: "SharpIntermediateSubgroupBounds"
+  statements:
+    - source: "Theorem 1.3 (bandwise moment inequality)"
+      lean: "SharpIntermediateSubgroupBounds.bandwise_moment"
+      module: "SharpIntermediateSubgroupBounds.Packing"
+      status: "proved"
+      note: >-
+        For every 2 ≤ q ≤ minFac [G:H] and every r, the q-Euler factor times
+        the sum of r-th powers of relative indices over the r-th multiplicative
+        band is at most [G:H]^r, over the exact field ℚ.
+
+    - source: "Theorem 1.1 (exact finite envelope and strict sharp bound)"
+      lean: "SharpIntermediateSubgroupBounds.finiteU_and_sharp_leastPrime"
+      module: "SharpIntermediateSubgroupBounds.GroupMain"
+      status: "proved"
+      note: >-
+        Packages the two principal inequalities using the least prime divisor
+        of [G:H]: the exact rational finite sum and its strict Euler–theta
+        simplification in literal real-power notation.
+
+    - source: "Corollary 1.2 (universal explicit estimate)"
+      lean: "SharpIntermediateSubgroupBounds.interval_card_lt_universal_decimal"
+      module: "SharpIntermediateSubgroupBounds.GroupMain"
+      status: "proved"
+      note: >-
+        Gives the base-two estimate with exact rational coefficient
+        3685984401/500000000 = 7.371968802.
+
+    - source: "Exact digits for the universal sharp constant"
+      lean: "SharpIntermediateSubgroupBounds.sharpConstant_two_decimal_enclosure"
+      module: "SharpIntermediateSubgroupBounds.Decimal"
+      status: "proved"
+      note: >-
+        Proves by exact rational tail estimates that
+        7.371968801461 < c(2) < 7.371968801462.
+
+    - source: "Theorem 1.4 (exact prime-power interval bound)"
+      lean: "SharpIntermediateSubgroupBounds.primePower_interval_bound_optimal"
+      module: "SharpIntermediateSubgroupBounds.PrimePower"
+      status: "proved"
+      note: >-
+        The total Gaussian binomial sum bounds every interval of index p^a,
+        and the elementary-abelian interval realizes equality.
+
+    - source: "Theorem 1.1 (sharp elementary-abelian witness)"
+      lean: "SharpIntermediateSubgroupBounds.manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant"
+      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      status: "proved"
+      note: >-
+        The displayed interval-count ratio for even-rank elementary-abelian
+        p-groups tends to the sharp Euler–theta constant c(p).
+
+    - source: "Theorem 1.1 (finite-envelope asymptotic sharpness)"
+      lean: "SharpIntermediateSubgroupBounds.manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one"
+      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      status: "proved"
+      note: >-
+        The elementary-abelian interval count divided by the exact finite
+        rational envelope tends to one.
+
+    - source: "Optimality of the leading constant"
+      lean: "SharpIntermediateSubgroupBounds.manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound"
+      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      status: "proved"
+      note: >-
+        Any constant valid on every positive-rank member of the witness family
+        is at least c(p).
+
+    - source: "Optimality of the exponent 1/4"
+      lean: "SharpIntermediateSubgroupBounds.manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound"
+      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      status: "proved"
+      note: >-
+        For every α < 1/4 and fixed C, the proposed real-power upper bound
+        fails for some positive-rank elementary-abelian witness.
+
+acknowledgements: >-
+  The formalization uses Lean 4 and Mathlib. The manuscript and formalization
+  were produced with substantial assistance from OpenAI systems. The Palomar
+  submission surface follows the Palomar Registry template and Comparator
+  protocol.

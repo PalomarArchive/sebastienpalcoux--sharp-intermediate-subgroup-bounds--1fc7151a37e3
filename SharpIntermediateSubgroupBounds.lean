@@ -1,0 +1,18 @@
+import SharpIntermediateSubgroupBounds.Blocks
+import SharpIntermediateSubgroupBounds.Decimal
+import SharpIntermediateSubgroupBounds.Escape
+import SharpIntermediateSubgroupBounds.Gaussian
+import SharpIntermediateSubgroupBounds.GroupMain
+import SharpIntermediateSubgroupBounds.Manuscript
+import SharpIntermediateSubgroupBounds.Packing
+import SharpIntermediateSubgroupBounds.PrimePower
+import SharpIntermediateSubgroupBounds.QBinomial
+import SharpIntermediateSubgroupBounds.Theta
+import SharpIntermediateSubgroupBounds.Tree
+
+/-!
+# Sharp bounds for intervals in finite subgroup lattices
+
+This is the root module of the formal certificate accompanying
+`sharp_intermediate_subgroup_bounds.tex`.
+-/
