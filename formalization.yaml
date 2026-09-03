@@ -102,10 +102,13 @@ status:
     the bandwise moment estimate; the exact finite and strict sharp bounds; the
     universal decimal bound; the decimal enclosure of c(2); the exact
     prime-power theorem; the two principal elementary-abelian limits; and the
-    optimality statements for the constant and exponent. The project does not
-    formalize or certify bibliographic, historical, priority, novelty, or
-    open-problem-status assertions, nor does Lean itself certify the prose or
-    the claimed informal-to-formal correspondence.
+    optimality statements for the constant and exponent. Five of the selected
+    declarations are thin `Nat.card` adapters proved from the corresponding
+    manuscript-facing `Fintype.card` declarations; this removes local instance
+    terms from the exported statement without changing the mathematics. The
+    project does not formalize or certify bibliographic, historical, priority,
+    novelty, or open-problem-status assertions, nor does Lean itself certify
+    the prose or the claimed informal-to-formal correspondence.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -147,7 +150,8 @@ automation:
       tool_setup: >-
         The user ran `lake build` and `bash scripts/check.sh` locally against
         Lean 4.33.0 and the pinned canonical Mathlib commit. GitHub Actions
-        repeats the same repository check on each pushed snapshot. These are
+        repeats the repository check and also runs the pinned Palomar
+        Comparator and NanoDa protocol on each pushed snapshot. These are
         mechanical checks, not a human mathematical review.
       cost:
         wall_time: "not tracked"
@@ -169,11 +173,14 @@ fidelity:
     universe-sized set by the logically equivalent and stronger-to-use pair of
     statements that the Gaussian total bounds every finite inclusion of index
     p^a and that one explicit elementary-abelian inclusion attains it. This is
-    documented in CERTIFICATION.md. No other theorem-statement divergence is
-    known from the project's own crosswalk, but that crosswalk has not yet been
-    independently audited by a human. The Palomar surface selects nine
-    headline results rather than every supporting declaration in the full
-    proof development.
+    documented in CERTIFICATION.md. For five Palomar-facing declarations,
+    `Nat.card` replaces `Fintype.card`; the wrappers are proved from the original
+    declarations using the standard equality between these cardinalities on a
+    finite type. This is an elaboration-level adapter, not a mathematical
+    weakening. No other theorem-statement divergence is known from the
+    project's own crosswalk, but that crosswalk has not yet been independently
+    audited by a human. The Palomar surface selects nine headline results
+    rather than every supporting declaration in the full proof development.
 
 review:
   status: "unchecked"
@@ -182,8 +189,10 @@ review:
     No human mathematician has yet reviewed the generated manuscript or
     independently audited its correspondence with the Lean declarations. The
     user successfully ran the pinned Lean build and the repository's automated
-    no-proof-hole and axiom checks. That mechanical success is not human peer
-    review and does not establish novelty or bibliographic accuracy.
+    no-proof-hole and axiom checks. The repository workflow additionally runs
+    Comparator and NanoDa; its result is attached to each exact Git commit.
+    These mechanical checks are not human peer review and do not establish
+    novelty or bibliographic accuracy.
 
 alignment:
   namespace: "SharpIntermediateSubgroupBounds"
@@ -223,44 +232,50 @@ alignment:
         7.371968801461 < c(2) < 7.371968801462.
 
     - source: "Theorem 1.4 (exact prime-power interval bound)"
-      lean: "SharpIntermediateSubgroupBounds.primePower_interval_bound_optimal"
-      module: "SharpIntermediateSubgroupBounds.PrimePower"
+      lean: "SharpIntermediateSubgroupBounds.Palomar.primePower_interval_bound_optimal"
+      module: "Solution"
       status: "proved"
       note: >-
         The total Gaussian binomial sum bounds every interval of index p^a,
-        and the elementary-abelian interval realizes equality.
+        and the elementary-abelian interval realizes equality. This compared
+        declaration is the `Nat.card` wrapper proved directly from the original
+        `Fintype.card` theorem.
 
     - source: "Theorem 1.1 (sharp elementary-abelian witness)"
-      lean: "SharpIntermediateSubgroupBounds.manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant"
-      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      lean: "SharpIntermediateSubgroupBounds.Palomar.manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant"
+      module: "Solution"
       status: "proved"
       note: >-
         The displayed interval-count ratio for even-rank elementary-abelian
-        p-groups tends to the sharp Euler–theta constant c(p).
+        p-groups tends to the sharp Euler–theta constant c(p). This compared
+        declaration is the `Nat.card` wrapper of the manuscript-facing theorem.
 
     - source: "Theorem 1.1 (finite-envelope asymptotic sharpness)"
-      lean: "SharpIntermediateSubgroupBounds.manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one"
-      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      lean: "SharpIntermediateSubgroupBounds.Palomar.manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one"
+      module: "Solution"
       status: "proved"
       note: >-
         The elementary-abelian interval count divided by the exact finite
-        rational envelope tends to one.
+        rational envelope tends to one. This compared declaration is the
+        `Nat.card` wrapper of the manuscript-facing theorem.
 
     - source: "Optimality of the leading constant"
-      lean: "SharpIntermediateSubgroupBounds.manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound"
-      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      lean: "SharpIntermediateSubgroupBounds.Palomar.manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound"
+      module: "Solution"
       status: "proved"
       note: >-
         Any constant valid on every positive-rank member of the witness family
-        is at least c(p).
+        is at least c(p). This compared declaration is the `Nat.card` wrapper of
+        the manuscript-facing theorem.
 
     - source: "Optimality of the exponent 1/4"
-      lean: "SharpIntermediateSubgroupBounds.manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound"
-      module: "SharpIntermediateSubgroupBounds.Manuscript"
+      lean: "SharpIntermediateSubgroupBounds.Palomar.manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound"
+      module: "Solution"
       status: "proved"
       note: >-
         For every α < 1/4 and fixed C, the proposed real-power upper bound
-        fails for some positive-rank elementary-abelian witness.
+        fails for some positive-rank elementary-abelian witness. This compared
+        declaration is the `Nat.card` wrapper of the manuscript-facing theorem.
 
 acknowledgements: >-
   The formalization uses Lean 4 and Mathlib. The manuscript and formalization

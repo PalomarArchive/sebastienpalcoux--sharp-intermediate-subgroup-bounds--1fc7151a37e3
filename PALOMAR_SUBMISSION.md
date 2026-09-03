@@ -25,7 +25,7 @@ Expected ending:
 
 ```text
 Palomar static packaging checks passed.
-Challenge surface: 214 lines, 8115 bytes
+Challenge surface: 215 lines, 8035 bytes
 Compared theorems: 9
 ```
 
@@ -37,8 +37,20 @@ bash scripts/check.sh
 ```
 
 The Challenge file deliberately contains nine `sorry` placeholders. The
-substantive files do not. Palomar compares those nine statements with the
-proved declarations imported by `Solution.lean`.
+substantive files and `Solution.lean` do not. Five Solution declarations are
+thin `Nat.card` adapters of unchanged manuscript-facing `Fintype.card`
+theorems, introduced to make their exported statement telescopes independent
+of local instances.
+
+The exact Comparator/NanoDa reproduction can also be run locally with:
+
+```bash
+bash scripts/verify-comparator.sh
+```
+
+This extra command requires Git, Go, Rust, and network access and creates an
+ignored `.cache/` directory. It is optional locally because GitHub Actions runs
+it automatically before resubmission.
 
 ## B. Publish the snapshot on GitHub
 
@@ -124,9 +136,10 @@ lake-manifest.json
 ```
 
 Also confirm that `.github/workflows/lean.yml` is present and that the latest
-**Lean and packaging checks** workflow is successful. The browser's commit page
-can also copy the full commit SHA. Palomar verifies that exact pushed commit;
-later changes to `main` are not included.
+**Lean, Comparator, and NanoDa checks** workflow is successful, including its
+last Comparator/NanoDa step. Do not submit while that workflow is red or still
+running. The browser's commit page can also copy the full commit SHA. Palomar
+verifies that exact pushed commit; later changes to `main` are not included.
 
 ## D. Complete the Palomar form
 

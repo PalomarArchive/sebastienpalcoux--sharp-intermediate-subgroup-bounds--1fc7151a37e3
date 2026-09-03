@@ -7,14 +7,14 @@ cd "$project_root"
 python3 scripts/palomar_static_check.py
 
 if rg -n --glob '*.lean' '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)|^[[:space:]]*axiom[[:space:]]' \
-    SharpIntermediateSubgroupBounds SharpIntermediateSubgroupBounds.lean Axioms.lean; then
+    SharpIntermediateSubgroupBounds SharpIntermediateSubgroupBounds.lean Solution.lean Axioms.lean; then
   echo 'forbidden proof hole or project-defined axiom found in the substantive development' >&2
   exit 1
 fi
 
 # All three default targets are built: the substantive proof development, the
 # deliberately incomplete Challenge statement surface, and the proved Solution
-# import. The Challenge `sorry`s are expected and are checked by Comparator
+# wrappers. The Challenge holes are expected and are checked by Comparator
 # against the proved Solution during Palomar verification.
 lake build
 lake env lean Axioms.lean

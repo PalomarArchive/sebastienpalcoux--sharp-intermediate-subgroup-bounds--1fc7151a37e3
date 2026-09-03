@@ -1,4 +1,4 @@
-import SharpIntermediateSubgroupBounds
+import Solution
 
 /-!
 Kernel-axiom audit for every manuscript-facing certificate declaration.
@@ -107,3 +107,10 @@ The expected output contains only `propext`, `Classical.choice`, and
 #print axioms SharpIntermediateSubgroupBounds.pointedBlock_systemOfImprimitivityEquiv
 #print axioms SharpIntermediateSubgroupBounds.systemOfImprimitivity_card_eq_interval_card
 #print axioms SharpIntermediateSubgroupBounds.systemOfImprimitivity_card_lt_universal_all_degrees
+
+-- Palomar-facing `Nat.card` adapters
+#print axioms SharpIntermediateSubgroupBounds.Palomar.primePower_interval_bound_optimal
+#print axioms SharpIntermediateSubgroupBounds.Palomar.manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant
+#print axioms SharpIntermediateSubgroupBounds.Palomar.manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one
+#print axioms SharpIntermediateSubgroupBounds.Palomar.manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound
+#print axioms SharpIntermediateSubgroupBounds.Palomar.manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound

@@ -28,6 +28,11 @@ universe u
 
 variable {G : Type u} [Group G] [Fintype G]
 
+local instance packingSubgroupDecidableEq : DecidableEq (Subgroup G) := Classical.decEq _
+
+local instance subgroupFinite : Finite (Subgroup G) :=
+  Finite.of_injective (fun K : Subgroup G => (K : Set G)) SetLike.coe_injective
+
 /-- The numerator of `∏_{j=1}^r (1 - p⁻ʲ)` after clearing powers of `p`. -/
 def gammaNum (p r : ℕ) : ℕ :=
   ∏ j ∈ Finset.range r, (p ^ (j + 1) - 1)
@@ -139,75 +144,71 @@ theorem sharpConstant_two_decimal_enclosure :
       sharpConstant 2 < (3685984400731 : ℝ) / 500000000000 := by
   sorry
 
-section PrimePower
 
-noncomputable local instance subgroupIntervalFintype
-    {G : Type*} [Group G] [Fintype G] (H : Subgroup G) : Fintype (Set.Ici H) :=
-  Fintype.ofFinite (Set.Ici H)
+end
 
-/-- For index `p^a`, the total Gaussian sum is a universal upper bound, and the
- elementary-abelian example attains it exactly. -/
+end SharpIntermediateSubgroupBounds
+
+namespace SharpIntermediateSubgroupBounds
+namespace Palomar
+
+open scoped BigOperators Topology
+open Filter Finset Real
+
+noncomputable section
+
+/-- Palomar-facing form of the exact prime-power theorem.  `Nat.card` removes
+an elaborator-specific local `Fintype` argument from the exported statement;
+for these finite interval types it is equal to the manuscript's
+`Fintype.card`. -/
 theorem primePower_interval_bound_optimal (p a : ℕ) [Fact p.Prime] :
     (∀ {G : Type*} [Group G] [Fintype G] (H : Subgroup G), H.index = p ^ a →
-      Fintype.card (Set.Ici H) ≤ totalQBinom p a) ∧
-    Fintype.card
+      Nat.card (Set.Ici H) ≤ totalQBinom p a) ∧
+    Nat.card
         (Set.Ici (⊥ : Subgroup (Multiplicative (Fin a → ZMod p)))) =
       totalQBinom p a := by
   sorry
 
-end PrimePower
-
-section Sharpness
-
-noncomputable local instance manuscriptSubgroupIntervalFintype
-    {G : Type*} [Group G] [Fintype G] (H : Subgroup G) :
-    Fintype (Set.Ici H) :=
-  Fintype.ofFinite _
-
-/-- The elementary-abelian displayed ratio tends to the Euler--theta constant,
- showing that the leading constant is attained asymptotically. -/
+/-- Palomar-facing `Nat.card` form of the elementary-abelian displayed-ratio
+limit. -/
 theorem manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant
     {p : ℕ} [Fact p.Prime] :
     Tendsto (fun a : ℕ ↦
-      (Fintype.card (elementaryAbelianInterval p (2 * a)) : ℝ) /
+      (Nat.card (elementaryAbelianInterval p (2 * a)) : ℝ) /
         (((⊥ : Subgroup (ElementaryAbelianGroup p (2 * a))).index : ℝ) ^
           (indexLog p
             (⊥ : Subgroup (ElementaryAbelianGroup p (2 * a))).index / 4)))
       atTop (nhds (sharpConstant (p : ℝ))) := by
   sorry
 
-/-- The elementary-abelian interval count asymptotically exhausts the exact
- finite rational envelope. -/
+/-- Palomar-facing `Nat.card` form of the finite-envelope asymptotic. -/
 theorem manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one
     {p : ℕ} [Fact p.Prime] :
     Tendsto (fun a : ℕ ↦
-      (Fintype.card (elementaryAbelianInterval p (2 * a)) : ℝ) /
+      (Nat.card (elementaryAbelianInterval p (2 * a)) : ℝ) /
         (((finiteUQ
           (⊥ : Subgroup (ElementaryAbelianGroup p (2 * a))).index p : ℚ) : ℝ)))
       atTop (nhds 1) := by
   sorry
 
-/-- No smaller constant can bound all positive-rank elementary-abelian
- witnesses after the sharp normalization. -/
+/-- Palomar-facing `Nat.card` form of optimality of the leading constant. -/
 theorem manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound
     {p : ℕ} [Fact p.Prime] {C : ℝ}
     (hC : ∀ a : ℕ, 0 < a →
       (p : ℝ)⁻¹ ^ (a * a) *
-        (Fintype.card (elementaryAbelianInterval p (2 * a)) : ℝ) ≤ C) :
+        (Nat.card (elementaryAbelianInterval p (2 * a)) : ℝ) ≤ C) :
     sharpConstant (p : ℝ) ≤ C := by
   sorry
 
-/-- The exponent `1/4` cannot be decreased, even when restricted to positive
- ranks in the elementary-abelian witness family. -/
+/-- Palomar-facing `Nat.card` form of optimality of the exponent `1/4`. -/
 theorem manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound
     {p : ℕ} [Fact p.Prime] {alpha C : ℝ} (halpha : alpha < 1 / 4) :
     ¬ ∀ a : ℕ, 0 < a →
-      (Fintype.card (elementaryAbelianInterval p (2 * a)) : ℝ) ≤
+      (Nat.card (elementaryAbelianInterval p (2 * a)) : ℝ) ≤
         C * Real.rpow (p : ℝ) (4 * alpha * (a : ℝ) ^ 2) := by
   sorry
 
-end Sharpness
-
 end
 
+end Palomar
 end SharpIntermediateSubgroupBounds

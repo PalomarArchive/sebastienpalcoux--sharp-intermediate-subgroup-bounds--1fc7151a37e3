@@ -93,6 +93,12 @@ def main() -> None:
               f"{challenge_lines} lines, {challenge_bytes} bytes")
     require(re.findall(r"^import\s+([^\s]+)", challenge, flags=re.MULTILINE) == ["Mathlib"],
             "Challenge.lean should import only the pinned canonical Mathlib root")
+    for literal in (
+        "local instance packingSubgroupDecidableEq",
+        "local instance subgroupFinite",
+    ):
+        require(literal in challenge,
+                f"Challenge.lean is missing the source-matching dependency {literal}")
 
     try:
         comparator = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))
@@ -113,12 +119,52 @@ def main() -> None:
         p.read_text(encoding="utf-8")
         for p in sorted((ROOT / "SharpIntermediateSubgroupBounds").glob("*.lean"))
     )
+    solution = (ROOT / "Solution.lean").read_text(encoding="utf-8")
+    wrapper_prefix = "SharpIntermediateSubgroupBounds.Palomar."
+    wrapper_names = {name for name in theorem_names if name.startswith(wrapper_prefix)}
+    expected_wrappers = {
+        wrapper_prefix + "primePower_interval_bound_optimal",
+        wrapper_prefix + "manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant",
+        wrapper_prefix + "manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one",
+        wrapper_prefix + "manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound",
+        wrapper_prefix + "manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound",
+    }
+    require(wrapper_names == expected_wrappers,
+            "the five instance-free Palomar wrapper declarations are not configured exactly")
+
+    def theorem_signature(text: str, short: str) -> str:
+        match = re.search(
+            rf"\btheorem\s+{re.escape(short)}\b(?P<signature>.*?):=\s*by\b",
+            text,
+            flags=re.DOTALL,
+        )
+        require(match is not None, f"cannot extract theorem signature for {short}")
+        return re.sub(r"\s+", " ", match.group("signature")).strip()
+
     for full_name in theorem_names:
         short = full_name.rsplit(".", 1)[-1]
         require(re.search(rf"\btheorem\s+{re.escape(short)}\b", challenge) is not None,
                 f"{full_name} is not declared in Challenge.lean")
-        require(re.search(rf"\btheorem\s+{re.escape(short)}\b", substantive) is not None,
-                f"{full_name} is not found in the substantive proof sources")
+        if full_name.startswith(wrapper_prefix):
+            require(re.search(rf"\btheorem\s+{re.escape(short)}\b", solution) is not None,
+                    f"{full_name} is not proved in Solution.lean")
+            challenge_signature = theorem_signature(challenge, short)
+            solution_signature = theorem_signature(solution, short)
+            require(challenge_signature == solution_signature,
+                    f"textual Challenge/Solution signature mismatch for {full_name}")
+            require("Nat.card" in challenge_signature,
+                    f"{full_name} must use instance-free Nat.card in its exported statement")
+        else:
+            require(re.search(rf"\btheorem\s+{re.escape(short)}\b", substantive) is not None,
+                    f"{full_name} is not found in the substantive proof sources")
+            challenge_signature = theorem_signature(challenge, short)
+            source_signature = theorem_signature(substantive, short)
+            require(challenge_signature == source_signature,
+                    f"textual Challenge/source signature mismatch for {full_name}")
+
+    require(re.search(r"(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)|"
+                      r"^[ \t]*axiom[ \t]", solution, flags=re.MULTILINE) is None,
+            "Solution.lean contains a proof hole or project-defined axiom")
 
     metadata_path = ROOT / "formalization.yaml"
     metadata_text = metadata_path.read_text(encoding="utf-8")
@@ -174,8 +220,7 @@ def main() -> None:
         require(set(theorem_names) == aligned_names,
                 "text-level alignment entries must cover exactly the compared theorem names")
 
-    require((ROOT / "Solution.lean").read_text(encoding="utf-8").startswith(
-        "import SharpIntermediateSubgroupBounds"),
+    require(solution.startswith("import SharpIntermediateSubgroupBounds"),
         "Solution.lean must import the substantive development")
 
     print("Palomar static packaging checks passed.")

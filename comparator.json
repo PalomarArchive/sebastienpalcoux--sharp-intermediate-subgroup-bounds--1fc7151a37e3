@@ -6,13 +6,17 @@
     "SharpIntermediateSubgroupBounds.finiteU_and_sharp_leastPrime",
     "SharpIntermediateSubgroupBounds.interval_card_lt_universal_decimal",
     "SharpIntermediateSubgroupBounds.sharpConstant_two_decimal_enclosure",
-    "SharpIntermediateSubgroupBounds.primePower_interval_bound_optimal",
-    "SharpIntermediateSubgroupBounds.manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant",
-    "SharpIntermediateSubgroupBounds.manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one",
-    "SharpIntermediateSubgroupBounds.manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound",
-    "SharpIntermediateSubgroupBounds.manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound"
+    "SharpIntermediateSubgroupBounds.Palomar.primePower_interval_bound_optimal",
+    "SharpIntermediateSubgroupBounds.Palomar.manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant",
+    "SharpIntermediateSubgroupBounds.Palomar.manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one",
+    "SharpIntermediateSubgroupBounds.Palomar.manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound",
+    "SharpIntermediateSubgroupBounds.Palomar.manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }

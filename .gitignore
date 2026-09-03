@@ -4,3 +4,7 @@
 *.ilean
 *.trace
 .DS_Store
+
+/.cache/
+__pycache__/
+*.pyc

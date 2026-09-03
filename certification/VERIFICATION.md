@@ -27,7 +27,7 @@ source tree:
 2. completed `lake build` successfully; and
 3. evaluated all declarations in `Axioms.lean` successfully.
 
-`Axioms.lean` contains 88 manuscript-facing `#print axioms` checks.  Every
+`Axioms.lean` contains 93 source- and Palomar-facing `#print axioms` checks.  Every
 listed result has exactly the standard Mathlib/Lean footprint
 
 ```text
@@ -56,28 +56,28 @@ were visually inspected for clipping, overlap, missing glyphs, and malformed
 mathematics; no defect was found.  The Lean source files and theorem crosswalk
 were unchanged by this manuscript-only revision.
 
-## Palomar preparation added on 2026-09-03 (UTC)
+## Palomar preparation and Comparator correction on 2026-09-03 (UTC)
 
-The Palomar packaging revision added `Challenge.lean`, `Solution.lean`,
-`comparator.json`, `formalization.yaml`, the root Apache-2.0 `LICENSE`, a public
-GitHub workflow, and submission documentation.  It also extended
-`lakefile.lean` so that the Challenge and Solution are default build targets.
+The repository was first adapted to Palomar's Challenge/Solution layout and
+then repinned from a noncanonical Mathlib toolchain-only child commit to the
+canonical Mathlib parent
+`db584cd6d46c92f209a44c0f1c829460d327499d` with Lean 4.33.0. Neither change
+altered a substantive mathematical declaration or proof.
 
-The substantive proof sources under `SharpIntermediateSubgroupBounds/`, the
-root proof module, and `Axioms.lean` are byte-for-byte unchanged from the
-previously Lean-built package.  After Palomar rejected the noncanonical
-Mathlib toolchain-only child commit, the environment was repinned to the
-canonical parent `db584cd6d46c92f209a44c0f1c829460d327499d` and Lean 4.33.0;
-corresponding environment references in the certification documents and
-manuscript were updated.  The nine Challenge theorem signatures were compared
-mechanically with their proved source declarations after whitespace
-normalization and matched exactly.  All nine proved declarations already occur
-in `Axioms.lean`.
+A subsequent Palomar run exposed an export-level statement mismatch at
+`primePower_interval_bound_optimal`. The printed statements agreed, but the
+original `Fintype.card` formulation carried a separately elaborated local
+instance in the Challenge environment. The correction adds five namespaced
+`Nat.card` adapters in `Solution.lean`, each proved directly from its unchanged
+manuscript-facing theorem. The four analogous elementary-abelian targets were
+adapted proactively. The standard equality between `Nat.card` and
+`Fintype.card` on finite types is the only mathematical bridge.
 
-The Palomar-specific files have passed the included static packaging check.
-They have not yet been run through Palomar's Comparator/NanoDa pipeline, because
-that pipeline operates on a pushed public GitHub commit.  The historical Lean
-build recorded above predates the deliberate `sorry` placeholders in
-`Challenge.lean`; those placeholders are outside the substantive development
-and are required for Comparator.  No Palomar registration is claimed by this
-record.
+`Axioms.lean` now imports `Solution` and checks these five adapters in addition
+to the original declarations. The GitHub workflow additionally runs the
+pinned Palomar Comparator and NanoDa replay. Verification status is tied to the
+exact Git commit and must be read from that commit's workflow result. The
+presence of deliberate holes in `Challenge.lean` is expected; no such hole is
+permitted in the substantive development or `Solution.lean`.
+
+No Palomar registration is claimed by this record.

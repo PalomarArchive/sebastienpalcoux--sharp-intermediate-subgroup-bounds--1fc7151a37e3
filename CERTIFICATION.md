@@ -13,7 +13,8 @@ kernel-axiom audit in `Axioms.lean`.
   `db584cd6d46c92f209a44c0f1c829460d327499d` by both `lakefile.lean` and
   `lake-manifest.json`.
 - `bash scripts/check.sh` rejects `sorry`, `admit`, and project-defined
-  `axiom` declarations, builds the root target, and runs the axiom audit.
+  `axiom` declarations in the substantive development and `Solution.lean`,
+  builds all three targets, and runs the axiom audit.
 - The accepted logical footprint is Mathlib's standard `propext`,
   `Classical.choice`, and `Quot.sound` (individual declarations may use only a
   subset).
@@ -22,6 +23,25 @@ The certificate covers every new mathematical result proved in the manuscript.
 It intentionally does not certify cited background theorems, bibliography,
 historical attribution, priority or novelty claims, prose descriptions of a
 proof's style, or claims about the current status of open problems.
+
+## Palomar Comparator adapters
+
+The substantive manuscript-facing declarations remain unchanged. For five
+Comparator targets whose original types contain `Fintype.card` under local
+instances, `Solution.lean` proves namespaced adapters using `Nat.card`:
+
+- `Palomar.primePower_interval_bound_optimal`;
+- `Palomar.manuscript_elementaryAbelian_displayed_ratio_tendsto_sharpConstant`;
+- `Palomar.manuscript_elementaryAbelian_interval_div_finiteUQ_tendsto_one`;
+- `Palomar.manuscript_sharpConstant_le_of_positive_elementaryAbelian_bound`;
+- `Palomar.manuscript_no_subquarter_positive_elementaryAbelian_rpow_bound`.
+
+Each follows immediately from the corresponding declaration listed in the
+crosswalk below by the standard equality between `Nat.card` and
+`Fintype.card` on a finite type. The adapters eliminate non-mathematical local
+instance terms from the exported statement telescope. They neither weaken nor
+strengthen the manuscript claims. `Axioms.lean` audits both the original
+results and these five adapters.
 
 ## Manuscript-to-Lean crosswalk
 

@@ -8,7 +8,11 @@ statement surface prepared for submission to the Palomar Registry.
 
 - `Challenge.lean` is the short, human-auditable statement file. Its nine
   advertised theorems deliberately end in `sorry`.
-- `Solution.lean` imports the complete proved development.
+- `Solution.lean` imports the complete proved development and proves five
+  thin `Nat.card` adapters in the namespace
+  `SharpIntermediateSubgroupBounds.Palomar`. These adapters remove
+  elaborator-specific local `Fintype` terms from exported theorem statements;
+  they do not change the mathematical claims.
 - `comparator.json` asks Comparator to match the nine Challenge declarations
   with their proved declarations and permits only `propext`, `Quot.sound`, and
   `Classical.choice`.
@@ -35,12 +39,25 @@ The check script:
 
 1. validates the Palomar packaging and metadata surface;
 2. rejects `sorry`, `admit`, and project-defined axioms in the substantive
-   development (the deliberate Challenge holes are excluded);
+   development and in `Solution.lean` (the deliberate Challenge holes are
+   excluded);
 3. builds the substantive library, Challenge, and Solution targets; and
 4. runs the kernel axiom audit in `Axioms.lean`.
 
-The GitHub workflow `.github/workflows/lean.yml` runs the same procedure after
-publication.
+The GitHub workflow `.github/workflows/lean.yml` runs this procedure and then
+runs the pinned Palomar Comparator and NanoDa replay. A green workflow is
+therefore required before another Palomar submission.
+
+For an exact local reproduction of the Comparator/NanoDa stage, with Git, Go,
+Rust, and Lean installed, run:
+
+```text
+bash scripts/verify-comparator.sh
+```
+
+This downloads the pinned verification tools into the ignored `.cache/`
+directory. The ordinary local Lean check does not require this additional
+step; GitHub Actions runs it automatically.
 
 ## Source organization
 

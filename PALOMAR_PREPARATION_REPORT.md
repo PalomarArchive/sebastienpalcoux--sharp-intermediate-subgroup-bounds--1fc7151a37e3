@@ -1,84 +1,79 @@
-# Palomar preparation report
+# Palomar preparation and correction report
 
 Date: 3 September 2026 (UTC)
 
-## Result
+## Current correction
 
-The original complete Lean-certification package has been converted to the
-ordinary root-level Palomar layout without changing the substantive Lean proof
-sources. The manuscript was changed only in its machine-environment line.
+The second Palomar mechanical run, on commit
+`fe4fd113754b2e2fac9468e9523f75d2cc0b2dcb`, built the project but Comparator
+reported that the exported Challenge and Solution statements did not match for
+`SharpIntermediateSubgroupBounds.primePower_interval_bound_optimal`.
 
-Added:
+The displayed Lean source statements were mathematically and textually the
+same. The original declaration, however, uses `Fintype.card` through a local
+`Fintype (Set.Ici H)` instance. Comparator compares kernel exports, including
+such elaborated instance terms, rather than only the printed proposition. The
+Challenge copy had a separately elaborated local instance, so the two exported
+constants differed.
 
-- `Challenge.lean` — 214 lines, 8,115 bytes, nine advertised declarations;
-- `Solution.lean` — imports the complete proved development;
-- `comparator.json` — names the nine declarations and only the three standard
-  permitted axioms;
-- `formalization.yaml` — v0.4 metadata with sources, classifications,
-  AI provenance, review status, fidelity qualifications, and a nine-row
-  alignment table;
-- `LICENSE` — Apache-2.0;
-- `.github/workflows/lean.yml` — public Lean and packaging CI;
-- `.gitignore`, `PALOMAR_SUBMISSION.md`, and a static packaging checker.
+This correction leaves every substantive theorem and proof under
+`SharpIntermediateSubgroupBounds/` unchanged. It introduces five thin proved
+adapters under `SharpIntermediateSubgroupBounds.Palomar` whose statements use
+`Nat.card` instead of `Fintype.card`. On finite types these cardinalities are
+standardly equal. The prime-power theorem is adapted, together with the four
+remaining selected elementary-abelian statements that had the same local
+instance pattern, so Comparator does not merely stop at the next analogous
+mismatch.
 
-Modified only for packaging:
+Changed for this correction:
 
-- `lakefile.lean` — adds Challenge and Solution as default targets;
-- `scripts/check.sh` — adds the static Palomar check and builds all targets;
-- `README.md` — documents the Palomar surface and trust boundary;
-- `certification/VERIFICATION.md` — records this packaging revision without
-  claiming a new Lean or Palomar verification.
+- `Challenge.lean`: the five fragile targets are isolated, instance-free
+  `Nat.card` statements in the `Palomar` namespace;
+- `Solution.lean`: proves the five adapters directly from the unchanged
+  manuscript-facing declarations;
+- `comparator.json` and `formalization.yaml`: point to the five adapter names
+  and document their exact relationship to the source theorems;
+- `Axioms.lean`: imports `Solution` and audits the five adapters as well;
+- `scripts/check.sh` and `scripts/palomar_static_check.py`: check that the
+  Solution has no holes and that Challenge/Solution adapter signatures agree
+  textually;
+- `.github/workflows/lean.yml`: runs the full pinned Comparator and NanoDa
+  replay after the ordinary Lean checks;
+- `scripts/verify-comparator.sh` and `scripts/landrun-wrapper.sh`: reproduce the
+  verification-tool revisions used by the failed Palomar run;
+- documentation and `.gitignore`: describe and ignore the local verification
+  cache.
 
-## Preservation and compatibility check
+The manuscript source and PDF are unchanged by this Comparator correction.
 
-The following substantive proof files are byte-for-byte unchanged from the
-uploaded revised certification ZIP:
+## Earlier dependency correction
 
-- all files under `SharpIntermediateSubgroupBounds/`;
-- `SharpIntermediateSubgroupBounds.lean`;
-- `Axioms.lean`.
-
-Palomar's first mechanical run rejected Mathlib commit
-`0df444a360eaa60ab8c11dca51a86af692955474` because it is not in the canonical
+The first Palomar mechanical run rejected Mathlib commit
+`0df444a360eaa60ab8c11dca51a86af692955474` because it was not in canonical
 `master` ancestry. That commit changed only Mathlib's `lean-toolchain` from
-Lean 4.33.0 to 4.33.1. The submission was therefore repinned to its canonical
-parent `db584cd6d46c92f209a44c0f1c829460d327499d` and Lean 4.33.0. The root
-manifest, environment documentation, and the corresponding line in the
-manuscript were updated consistently; no mathematical Lean declaration or
-proof was changed.
+Lean 4.33.0 to 4.33.1. The repository was repinned to its canonical parent
+`db584cd6d46c92f209a44c0f1c829460d327499d` and Lean 4.33.0 without changing
+any mathematical declaration or proof.
 
-## Statement check
+## Verification gates before resubmission
 
-For every theorem named in `comparator.json`, the declaration from
-`Challenge.lean` was extracted up to its proof and compared with the
-corresponding proved declaration in the substantive source. All nine matched
-exactly after normalization of whitespace. Every selected proved theorem is
-also present in the existing `Axioms.lean` audit.
+The local command
 
-## Static checks completed
+```text
+lake update
+bash scripts/check.sh
+```
 
-- exactly one Lake file and one conventional root licence;
-- all conventional Palomar root files present;
-- Challenge below both hard limits and the preferred review threshold;
-- Challenge imports only the pinned canonical `Mathlib` root;
-- valid JSON Comparator configuration, unique theorem names, standard axiom
-  set;
-- parsable `formalization.yaml` v0.4 with no template placeholders;
-- source-based provenance contract satisfied;
-- the metadata alignment table covers exactly the compared declarations;
-- repository size far below Palomar's limit.
+must finish with
 
-## Still requiring the public commit
+```text
+Lean certification and Palomar packaging checks passed.
+```
 
-The Palomar Comparator, Lean export replay, NanoDa replay, official metadata
-validator, dependency-policy checks, and editorial review have not run in this
-preparation environment. Palomar launches them against the exact public GitHub
-commit submitted through its form. The GitHub workflow supplied here provides
-an earlier full Lean build and axiom-audit check after the repository is
-pushed.
+After the correction is committed and pushed, the GitHub workflow
+**Lean, Comparator, and NanoDa checks** must be green. Its last step executes
+Comparator and NanoDa with the same pinned tool revisions used by Palomar's
+second mechanical run. A third Palomar submission should not be made unless
+that exact-commit workflow succeeds.
 
-## Licence notice
-
-The prepared snapshot uses Apache-2.0. Publishing it licenses the included Lean
-sources and manuscript files under those terms. This should be treated as a
-conscious publication decision, not merely a technical placeholder.
+No Palomar registration is claimed by this report.
